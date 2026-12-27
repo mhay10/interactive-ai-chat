@@ -4,7 +4,7 @@ An AI model with an avatar you can talk to that I decided to write in Python for
 
 ## System Overview
 
-This is a high-level overview of how the system works behind the scenes 
+This is a high-level overview of how the system works behind the scenes
 
 ```mermaid
 flowchart LR
@@ -33,4 +33,3 @@ flowchart LR
     end
     IN --> OUT
 ```
-
