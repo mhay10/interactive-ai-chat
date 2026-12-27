@@ -6,13 +6,13 @@ readme = "README.md"
 authors = [{ name = "mhay10", email = "maxwellhay1@gmail.com" }]
 requires-python = ">=3.13"
 
-dependencies = []
+dependencies = ["pyaudio>=0.2.14"]
 
 [project.optional-dependencies]
 dev = ["ruff>=0.17.8", "ty>=1.5.0"]
 
 [project.scripts]
-interactive-ai-chat = "interactive_ai_chat.main:main"
+interactive_ai_chat = "interactive_ai_chat.main:main"
 
 [build-system]
 requires = ["uv_build>=0.14.0,<0.15.0"]
@@ -20,3 +20,32 @@ build-backend = "uv_build"
 
 [tool.uv.build-backend]
 module-root = ""
+
+[tool.ruff]
+output-format = "concise"
+
+[tool.ruff.lint]
+extend-select = ["I", "E", "F", "W", "C90"]
+
+[tool.ty.src]
+exclude = [".venv", "__pycache__", ".git", "build", "dist", "*.egg-info"]
+
+[tool.ty.terminal]
+output-format = "concise"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = [
+    "--cov=interactive_ai_chat",
+    "--cov-fail-under=95",
+    "--cov-report=term-missing",
+]
+
+[tool.coverage.run]
+source = ["interactive_ai_chat"]
+
+[tool.coverage.report]
+fail_under = 95
+
+[dependency-groups]
+dev = ["pytest>=9.2.0", "pytest-cov>=7.1.0"]
